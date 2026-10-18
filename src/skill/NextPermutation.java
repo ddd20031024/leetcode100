@@ -4,40 +4,33 @@ import java.util.Arrays;
 
 public class NextPermutation {
     public int[] nextPermutation(int[] nums){
-        int n = nums.length;
-        if(n==1){
-            return nums;
+        int i = nums.length -2;
+        while(i>=0&&nums[i]>=nums[i+1]){
+           i--;
         }
-        int l=n-2,r=n-1;
-        int l_n=1;
-        while(l>=0){
-            if(nums[l]>=nums[r]) {
-                l--;
-                r--;
-                l_n++;
-            }else{
-                int r_num = nums[n-1];
-                for(int i=1;i<=l_n;i++){
-                    nums[n-i] = nums[n-i-1];
-                }
-                nums[n-l_n-1] = r_num;
-                break;
+        if(i>=0){
+            int j = nums.length -1;
+            while(nums[j]<=nums[i]){
+                j--;
             }
+            swap(nums,i,j);
         }
-        if(l<0){
-           l=0;
-           r=n-1;
-           while(l<r){
-               int temp = nums[l];
-               nums[l] = nums[r];
-               nums[r] = temp;
-               l++;
-               r--;
-           }
-        }
+        reverse(nums,i+1);
         return nums;
     }
-
+    public void swap(int []nums,int i,int j){
+        int temp = nums[i];
+        nums[i]  = nums[j];
+        nums[j] = temp ;
+    }
+    public void reverse(int[] nums,int start){
+           int end = nums.length-1;
+           while(start<end){
+               swap(nums,start,end);
+               start++;
+               end--;
+           }
+    }
     public static void main(String[] args) {
         int[] nums={5,6,3,4,2,1};
         NextPermutation nextPermutation = new NextPermutation();
